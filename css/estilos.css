@@ -558,5 +558,77 @@ body{
     
 }
 
+/* VENTANA DE INFORMACIÓN DE CAPAS */
+#ventanaMetadatos {
+    position: fixed !important;
+    top: 120px !important;
+    right: 300px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+
+    width: 480px;
+    max-width: calc(100% - 30px);
+    max-height: 80vh;
+    overflow-y: auto;
+
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 2000;
+    box-sizing: border-box;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#contenidoMetadatos p {
+    overflow-wrap: break-word;
+    margin: 10px 0;
+}
+  
+
+/* ENCABEZADO */
+.encabezado-metadatos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.encabezado-metadatos h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+#cerrarMetadatos {
+    border: none;
+    background: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* SELECTOR DE CAPAS */
+#seleccionarCapa {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* BOTÓN INFORMACIÓN */
+#btnInformacionCapas {
+    width: 100%;
+    padding: 8px;
+    margin-top: 8px;
+    background: #286b87;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
 
 
