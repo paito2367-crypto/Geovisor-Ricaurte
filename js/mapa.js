@@ -999,6 +999,125 @@ function mostrarInfo(tipo, categoria) {
     }
     }
 
+    // Abrir ventana de información de las capas
+document.getElementById("btnInformacionCapas").addEventListener("click", function() {
+    document.getElementById("ventanaMetadatos").style.display = "block";
+});
+
+// Cerrar ventana de información de las capas
+document.getElementById("cerrarMetadatos").addEventListener("click", function() {
+    document.getElementById("ventanaMetadatos").style.display = "none";
+});
+
+// Información descriptiva de las capas
+const metadatosCapas = {
+
+    aptitud: {
+        nombre: "Aptitud Territorial",
+        fuente: "Elaboración propia mediante evaluación multicriterio y superposición ponderada de variables territoriales.",
+        formato: "GeoJSON",
+        sistema: "WGS 84 - EPSG:4326",
+        procesamiento: "Evaluación multicriterio mediante superposición ponderada. Variables: zonificación ambiental (30%), acumulación de flujo(50%) y distancia a la red de drenaje (20%).",
+        descripcion: "Representa la aptitud territorial para contribuir en la planificación de acueductos rurales.",
+        limitaciones: "Es un resultado de modelación espacial y no sustituye los estudios técnicos de captación, disponibilidad y calidad del agua."
+    },
+
+    zonificacion: {
+        nombre: "Zonificación Ambiental",
+        fuente: "Elaboración propia. Insumos: IDEAM – Clasificación climática de Caldas-Lang (2014); IGAC – Mapa de Coberturas de la Tierra, adaptación CORINE Land Cover (2018), escala 1:100.000; información de suelos del IGAC y pendientes derivadas del DEM ALOS PALSAR.",
+        formato: "GeoJSON",
+        sistema: "WGS 84 - EPSG:4326",
+        procesamiento: "Evaluación multicriterio de variables físicas, bióticas y socioeconómicas.",
+        descripcion: "Representa los niveles de sensibilidad ambiental del territorio.",
+        limitaciones: "La clasificación depende de la información temática disponible y de los criterios de ponderación adoptados por el investigador."
+    },
+
+    cuenca: {
+        nombre: "Cuenca hidrográfica",
+        fuente: "IDEAM – Zonificación Hidrográfica de Colombia, 2022.",
+        formato: "GeoJSON",
+        sistema: "WGS 84 - EPSG:4326",
+        procesamiento: "Delimitación de la unidad hidrográfica.",
+        descripcion: "Representa la unidad hidrográfica asociada al área de estudio.",
+        limitaciones: "La delimitación corresponde a la escala y resolución de los datos utilizados."
+    },
+
+    oferta: {
+        nombre: "Acumulación de Flujo",
+        fuente: "Modelo Digital de Elevación ALOS PALSAR, resolución espacial de 12.5 m",
+        formato: "GeoJSON",
+        sistema: "WGS 84 - EPSG:4326",
+        procesamiento: "Análisis hidrológico mediante corrección del DEM, dirección y acumulación de flujo, con umbral de extracción de 1000 celdas.",
+        descripcion: "Representa la acumulación del flujo superficial y permite identificar zonas de concentración potencial de escorrentía.",
+        limitaciones: "Es un resultado derivado del modelo del terreno; no constituye un inventario de fuentes hídricas ni una medición directa de caudales."
+    },
+
+    distancia: {
+        nombre: "Distancia a la Red de Drenaje",
+        fuente: "Elaboración propia mediante análisis de distancia euclidiana a partir de la red de drenaje",
+        formato: "GeoJSON",
+        sistema: "WGS 84 - EPSG:4326",
+        procesamiento: "Análisis de distancia euclidiana respecto a la red de drenaje.",
+        descripcion: "Representa la proximidad espacial de las áreas del territorio a la red de drenaje.",
+        limitaciones: "La proximidad espacial no garantiza disponibilidad, calidad ni accesibilidad del recurso hídrico."
+    },
+
+    drenaje: {
+        nombre: "Red de Drenaje",
+        fuente: "Elaboración propia a partir del DEM ALOS PALSAR, resolución espacial de 12,5 m",
+        formato: "GeoJSON",
+        sistema: "WGS 84 - EPSG:4326",
+        procesamiento: "Se obtuvo mediante análisis de LA dirección y acumulación de flujo.",
+        descripcion: "Representa los drenajes superficiales identificados mediante modelación hidrológica.",
+        limitaciones: "La red de drenaje se obtuvo a partir del modelo digital de elevación y requieren verificación en campo."
+    },
+
+    demografia: {
+        nombre: "Distribución de la Población",
+        fuente: "DANE – Censo Nacional de Población y Vivienda 2018 y Marco Geoestadístico Nacional",
+        formato: "GeoJSON",
+        sistema: "WGS 84 - EPSG:4326",
+        procesamiento: "Análisis de la información cartográfica por unidad espacial censal.",
+        descripcion: "Representa la distribución de la población por unidad censal (rural y urbana).",
+        limitaciones: "La información corresponde a unidades censales y no permite localizar individualmente las viviendas."
+    },
+
+    vias: {
+        nombre: "Red Vial",
+        fuente: "Cartografía Básica Vectorial de Colombia, escala 1:100.000 - IGAC",
+        formato: "GeoJSON",
+        sistema: "WGS 84 - EPSG:4326",
+        procesamiento: "Clasificación de la red vial.",
+        descripcion: "Representa las categorías de vías identificadas en el área de estudio.",
+        limitaciones: "La información depende de la actualización y escala de la fuente original."
+    }
+
+    
+    
+};
+
+
+// Mostrar información según la capa seleccionada
+document.getElementById("seleccionarCapa").addEventListener("change", function() {
+
+    const capa = metadatosCapas[this.value];
+    const contenido = document.getElementById("contenidoMetadatos");
+
+    if (!capa) {
+        contenido.innerHTML = "<p>Seleccione una capa para consultar su información.</p>";
+        return;
+    }
+
+    contenido.innerHTML = `
+        <h4>${capa.nombre}</h4>
+        <p><strong>Fuente:</strong> ${capa.fuente}</p>
+        <p><strong>Formato:</strong> ${capa.formato}</p>
+        <p><strong>Sistema de referencia:</strong> ${capa.sistema}</p>
+        <p><strong>Procesamiento:</strong> ${capa.procesamiento}</p>
+        <p><strong>Descripción:</strong> ${capa.descripcion}</p>
+        <p><strong>Limitaciones:</strong> ${capa.limitaciones}</p>
+    `;
+});
     
 
 
