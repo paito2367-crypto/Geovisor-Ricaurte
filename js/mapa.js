@@ -670,13 +670,10 @@ marcadorConsulta = L.marker(e.latlng, {
     const pAptitudH =valorCategoria(resultadoAptitudH);
     const pDistancia =valorCategoria(resultadoDistancia);
 
+    
 
     //Calcular indice//
-    const indice = 
-    (pZonificacion +
-    pOfertaH +
-    pAptitudH +
-    pDistancia)/4;
+    const indice = pAptitudH;
 
     //Determinar prioridad//
     let prioridad;
@@ -691,6 +688,8 @@ marcadorConsulta = L.marker(e.latlng, {
     } else {
     prioridad = "Muy Baja" 
 }
+
+
 window.resultadoConsultaIA = {
     prioridad: prioridad
 }
@@ -729,9 +728,22 @@ if (prioridad === "Muy Alta"){
     recomendacion = "Se recomienda utilizar otras zonas con mejores condiciones"
     }
 
+    //Advertencia por sensibilidad ambiental//
+let advertencia = "";
+
+if (pZonificacion === 5) {
+    advertencia = "La zona presenta muy alta sensibilidad ambiental. Se requiere especial precaución y evaluación ambiental antes de contemplar cualquier intervención.";
+} else if (pZonificacion === 4) {
+    advertencia = "La zona presenta alta sensibilidad ambiental. Se deben evaluar las posibles restricciones ambientales antes de contemplar su aprovechamiento.";
+}
+
+
+    
+
     window.resultadoConsultaIA = {
     prioridad: prioridad,
     diagnostico: diagnostico,
+    advertencia: advertencia,
     recomendacion: recomendacion
 };
 
@@ -783,13 +795,13 @@ botonIA.onclick = function () {
 <p>
     
     ${
-        window.resultadoConsultaIA.prioridad === "MUY ALTA"
+        window.resultadoConsultaIA.prioridad === "Muy Alta"
         ? "El área presenta condiciones muy favorables para el abastecimiento hídrico de acueductos rurales."
-        : window.resultadoConsultaIA.prioridad === "ALTA"
-        ? "El área presenta condiciones favorables para el de abastecimiento hídricode acueductos rurales."
+        : window.resultadoConsultaIA.prioridad === "Alta"
+        ? "El área presenta condiciones favorables para el de abastecimiento hídrico de acueductos rurales."
         : window.resultadoConsultaIA.prioridad === "Moderada"
         ? "El área presenta condiciones aceptables para procesos de abastecimiento hídrico rural."
-        : window.resultadoConsultaIA.prioridad === "BAJA"
+        : window.resultadoConsultaIA.prioridad === "Baja"
         ? "El área presenta condiciones limitadas para el abastecimiento hídrico de acueductos rurales."
         : "El área no presenta condiciones adecuadas para el abastecimiento hídrico de acueductos rurales."
     }
@@ -802,7 +814,16 @@ botonIA.onclick = function () {
     </span>
     ${window.resultadoConsultaIA.diagnostico}
 </p>
-
+${
+    window.resultadoConsultaIA.advertencia
+    ? `
+    <p style="color:#b45309; background:#fff3cd; padding:8px; border-radius:6px;">
+        <b>⚠️ ADVERTENCIA AMBIENTAL:</b><br>
+        ${window.resultadoConsultaIA.advertencia}
+    </p>
+    `
+    : ""
+}
 <p>
     <span style="display: block; text-align: center;">
         💡 <b>RECOMENDACIÓN:</b>
