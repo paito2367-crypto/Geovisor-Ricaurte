@@ -717,7 +717,7 @@ if (prioridad === "Muy Alta"){
 
     if (prioridad === "Muy Alta"){
     diagnostico = "Zona con condiciones muy favorables para el aprovechamiento del recurso hídrico"
-    recomendacion = "Se recomienda dar prioridad a esta zona para análisis de abastecimiento de acuducto rural"
+    recomendacion = "Se recomienda dar prioridad a esta zona para análisis de abastecimiento de acueducto rural"
     } else if (prioridad === "Alta"){
     diagnostico = "Zona con condiciones favorables para abastecimiento de agua"
     recomendacion = "Se recomienda complementar con estudios técnicos"
